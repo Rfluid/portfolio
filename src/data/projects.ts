@@ -44,6 +44,18 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     owner: "Rfluid",
+    repo: "detent",
+    title: "detent",
+    blurb: {
+      en: "A userspace daemon for Logitech HID++ mice (MX Master 4) — device settings, gestures, button remapping and plugins, with KDE integration and a GPUI radial menu. Linux first; macOS and Windows in preview.",
+      pt: "Um daemon em espaço de usuário para mouses Logitech HID++ (MX Master 4) — configurações do dispositivo, gestos, remapeamento de botões e plugins, com integração ao KDE e um menu radial em GPUI. Linux primeiro; macOS e Windows em preview.",
+      es: "Un daemon en espacio de usuario para ratones Logitech HID++ (MX Master 4) — ajustes del dispositivo, gestos, reasignación de botones y plugins, con integración con KDE y un menú radial en GPUI. Linux primero; macOS y Windows en preview.",
+    },
+    tags: ["Rust", "HID++", "Linux", "GPUI", "Daemon"],
+    highlight: true,
+  },
+  {
+    owner: "Rfluid",
     repo: "gpui-selectable-text",
     title: "gpui-selectable-text",
     blurb: {
