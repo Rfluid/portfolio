@@ -1,0 +1,6 @@
+{
+  "name": "example",
+  "version": 1,
+  "features": { "preview": true, "download": true },
+  "tags": ["dummy", "test"]
+}

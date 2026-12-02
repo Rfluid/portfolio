@@ -3,7 +3,8 @@
     "home": "Inicio",
     "about": "Sobre mí",
     "projects": "Proyectos",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "files": "Archivos"
   },
   "hero": {
     "greeting": "Hola, soy",
@@ -75,5 +76,32 @@
     "colDesc": "Descripción",
     "colLang": "Leng.",
     "figure": "Fig. 1 — el autor"
+  },
+  "files": {
+    "title": "Archivos",
+    "subtitle": "Cosas que comparto — explora las carpetas, previsualiza todo aquí mismo y descarga lo que necesites.",
+    "backHome": "Volver a la página principal",
+    "tree": "shared/",
+    "count_one": "{{count}} archivo",
+    "count_other": "{{count}} archivos",
+    "root": "Todos los archivos",
+    "folder": "Carpeta",
+    "items_one": "{{count}} elemento",
+    "items_other": "{{count}} elementos",
+    "colName": "Nombre",
+    "colType": "Tipo",
+    "colSize": "Tamaño",
+    "download": "Descargar",
+    "openRaw": "Abrir original",
+    "copyLink": "Copiar enlace",
+    "copied": "¡Copiado!",
+    "loading": "Cargando vista previa…",
+    "previewError": "No se pudo cargar la vista previa — intenta descargar el archivo.",
+    "noPreview": "No hay vista previa para este tipo de archivo — descárgalo para abrirlo.",
+    "tooLarge": "Este archivo es demasiado grande para previsualizar — descárgalo.",
+    "empty": "Aún no hay nada aquí.",
+    "notFound": "Ese archivo o carpeta no existe. Ir a",
+    "page": "Página",
+    "pdfTruncated": "Mostrando las primeras {{shown}} de {{total}} páginas — descarga el PDF para ver el resto."
   }
 }

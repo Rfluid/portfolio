@@ -1,0 +1,5 @@
+id,name,language,stars
+1,detent,Rust,42
+2,aura,Rust,17
+3,wacraft,Go,120
+4,"quoted, with comma",TypeScript,3

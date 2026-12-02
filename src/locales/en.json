@@ -3,7 +3,8 @@
     "home": "Home",
     "about": "About",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "files": "Files"
   },
   "hero": {
     "greeting": "Hi, I'm",
@@ -75,5 +76,32 @@
     "colDesc": "Description",
     "colLang": "Lang",
     "figure": "Fig. 1 — the author"
+  },
+  "files": {
+    "title": "Files",
+    "subtitle": "Things I share — browse the folders, preview anything right here, download what you need.",
+    "backHome": "Back to homepage",
+    "tree": "shared/",
+    "count_one": "{{count}} file",
+    "count_other": "{{count}} files",
+    "root": "All files",
+    "folder": "Folder",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "colName": "Name",
+    "colType": "Type",
+    "colSize": "Size",
+    "download": "Download",
+    "openRaw": "Open raw",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "loading": "Loading preview…",
+    "previewError": "Couldn't load the preview — try downloading the file.",
+    "noPreview": "No preview for this file type — download it to open.",
+    "tooLarge": "This file is too large to preview — download it instead.",
+    "empty": "Nothing here yet.",
+    "notFound": "That file or folder doesn't exist. Go to",
+    "page": "Page",
+    "pdfTruncated": "Showing the first {{shown}} of {{total}} pages — download the PDF to see the rest."
   }
 }

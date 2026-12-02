@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+3 0 obj
+<< /Length 319 >>
+stream
+BT /F2 22 Tf 72 740 Td (Q4 2026 summary) Tj ET
+BT /F1 13 Tf 72 700 Td (A nested dummy report: documents/reports/2026/.) Tj ET
+BT /F1 13 Tf 72 680 Td () Tj ET
+BT /F1 13 Tf 72 660 Td (- Item one) Tj ET
+BT /F1 13 Tf 72 640 Td (- Item two) Tj ET
+BT /F1 13 Tf 72 620 Td (- Item three) Tj ET
+0 0 0 RG 2 w 72 725 m 540 725 l S
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000081 00000 n 
+0000000154 00000 n 
+0000000524 00000 n 
+0000000660 00000 n 
+0000000717 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+766
+%%EOF

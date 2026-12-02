@@ -3,7 +3,8 @@
     "home": "Início",
     "about": "Sobre",
     "projects": "Projetos",
-    "contact": "Contato"
+    "contact": "Contato",
+    "files": "Arquivos"
   },
   "hero": {
     "greeting": "Olá, eu sou",
@@ -75,5 +76,32 @@
     "colDesc": "Descrição",
     "colLang": "Ling.",
     "figure": "Fig. 1 — o autor"
+  },
+  "files": {
+    "title": "Arquivos",
+    "subtitle": "Coisas que eu compartilho — navegue pelas pastas, visualize tudo aqui mesmo e baixe o que precisar.",
+    "backHome": "Voltar à página inicial",
+    "tree": "shared/",
+    "count_one": "{{count}} arquivo",
+    "count_other": "{{count}} arquivos",
+    "root": "Todos os arquivos",
+    "folder": "Pasta",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} itens",
+    "colName": "Nome",
+    "colType": "Tipo",
+    "colSize": "Tamanho",
+    "download": "Baixar",
+    "openRaw": "Abrir original",
+    "copyLink": "Copiar link",
+    "copied": "Copiado!",
+    "loading": "Carregando visualização…",
+    "previewError": "Não foi possível carregar a visualização — tente baixar o arquivo.",
+    "noPreview": "Sem visualização para este tipo de arquivo — baixe para abrir.",
+    "tooLarge": "Este arquivo é grande demais para visualizar — baixe-o.",
+    "empty": "Nada aqui ainda.",
+    "notFound": "Esse arquivo ou pasta não existe. Ir para",
+    "page": "Página",
+    "pdfTruncated": "Mostrando as primeiras {{shown}} de {{total}} páginas — baixe o PDF para ver o resto."
   }
 }

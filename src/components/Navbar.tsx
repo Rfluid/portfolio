@@ -74,6 +74,14 @@ export default function Navbar({ theme, onToggleTheme }: Props) {
             </Fragment>
           ))}
           <li aria-hidden className="text-muted">
+            |
+          </li>
+          <li>
+            <a href="/files/" className="link px-1">
+              {t("nav.files")}
+            </a>
+          </li>
+          <li aria-hidden className="text-muted">
             ]
           </li>
         </ul>

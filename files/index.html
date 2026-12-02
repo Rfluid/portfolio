@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Files shared by Ruy Vieira — browse, preview and download."
+    />
+    <meta name="author" content="Ruy Vieira" />
+    <meta property="og:title" content="Files — Ruy Vieira" />
+    <meta
+      property="og:description"
+      content="Files shared by Ruy Vieira — browse, preview and download."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rfluid.astervia.tech/files/" />
+    <meta
+      property="og:image"
+      content="https://rfluid.astervia.tech/og-image.jpg"
+    />
+
+    <!-- Set theme before paint to avoid flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          var isDark = stored ? stored === "dark" : prefersDark;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>Files — Ruy Vieira</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/files/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+3 0 obj
+<< /Length 366 >>
+stream
+BT /F2 22 Tf 72 740 Td (Sample document) Tj ET
+BT /F1 13 Tf 72 700 Td (This is a dummy PDF for testing the file browser.) Tj ET
+BT /F1 13 Tf 72 680 Td (It has three pages so you can scroll through the preview.) Tj ET
+BT /F1 13 Tf 72 660 Td () Tj ET
+BT /F1 13 Tf 72 640 Td (Replace it with your own files under public/shared/.) Tj ET
+0 0 0 RG 2 w 72 725 m 540 725 l S
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 246 >>
+stream
+BT /F2 22 Tf 72 740 Td (Page two) Tj ET
+BT /F1 13 Tf 72 700 Td (Lorem ipsum dolor sit amet, consectetur adipiscing elit.) Tj ET
+BT /F1 13 Tf 72 680 Td (Sed do eiusmod tempor incididunt ut labore et dolore.) Tj ET
+0 0 0 RG 2 w 72 725 m 540 725 l S
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 115 >>
+stream
+BT /F2 22 Tf 72 740 Td (Page three) Tj ET
+BT /F1 13 Tf 72 700 Td (The end.) Tj ET
+0 0 0 RG 2 w 72 725 m 540 725 l S
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000081 00000 n 
+0000000154 00000 n 
+0000000571 00000 n 
+0000000707 00000 n 
+0000001004 00000 n 
+0000001140 00000 n 
+0000001306 00000 n 
+0000001442 00000 n 
+0000001511 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+1561
+%%EOF
