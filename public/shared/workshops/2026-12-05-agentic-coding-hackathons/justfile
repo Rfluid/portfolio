@@ -1,0 +1,26 @@
+# Agentic Coding para Hackathons
+
+default:
+    @just --list
+
+# Serve a apresentação (deck/index.html, a única do projeto) em http://127.0.0.1:8765/deck/ (setas/h/l navegam, 0-9 pulam, Home/End, N = notas, F = tela cheia)
+deck:
+    python3 -m http.server 8765 --bind 127.0.0.1 --directory "{{justfile_directory()}}"
+
+# Compila o deck (deck/index.html) em deck/deck.pdf: um slide 1920x1080 por página, links clicáveis
+pdf:
+    google-chrome --headless=new --disable-gpu --hide-scrollbars \
+        --allow-file-access-from-files \
+        --virtual-time-budget=10000 \
+        --no-pdf-header-footer \
+        --print-to-pdf="{{justfile_directory()}}/deck/deck.pdf" \
+        "file://{{justfile_directory()}}/deck/index.html"
+
+# Compila banner/banner.html em banner/banner.png (1080x1350 em 2x)
+banner:
+    google-chrome --headless=new --disable-gpu --hide-scrollbars \
+        --allow-file-access-from-files \
+        --window-size=1080,1350 --force-device-scale-factor=2 \
+        --virtual-time-budget=8000 \
+        --screenshot="{{justfile_directory()}}/banner/banner.png" \
+        "file://{{justfile_directory()}}/banner/banner.html"

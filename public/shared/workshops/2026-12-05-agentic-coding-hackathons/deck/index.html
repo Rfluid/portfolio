@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Coding para Hackathons — Ruy Vieira · COlabs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* @nexus/brand (subconjunto usado pelo deck). No artifact publicado, o brand já vem carregado. */
+:root {
+  --nx-font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --nx-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --nx-page: #000000;
+  --nx-panel: #0A0A0B;
+  --nx-tile-dark-top: #26292D;
+  --nx-app-terminal: #0B0B0C;
+  --nx-line-2: #262628;
+  --nx-text: #F5F5F7;
+  --nx-muted: #A1A1A6;
+  --nx-faint: #86868B;
+  --nx-hue-apricot: #F1AD71;
+  --nx-hue-mint: #6FD5B0;
+  --nx-hue-danger: #EF6663;
+  --nx-live: #30D158;
+  --nx-radius-card: 16px;
+  --nx-border-hairline: 1px;
+  --nx-shadow-product: 0px 24px 60px -20px rgba(0,0,0,.7), 0px 0px 0px 1px #2E2E30;
+  --nx-opacity-disabled: 0.4;
+  --nx-space-40: 40px;
+  --nx-syntax-dark-plain: #D4D4D4;
+  --nx-syntax-dark-keyword: #F38BA8;
+  --nx-syntax-dark-string: #A6D189;
+  --nx-syntax-dark-function: #8AADF4;
+  --nx-syntax-dark-comment: #8A8A8A;
+  --nx-syntax-dark-property: #C6A0F6;
+}
+/* Tokens do workshop: cópia de .design/tokens.css */
+:root {
+  --ws-bg: var(--nx-page);
+  --ws-surface: var(--nx-panel);
+  --ws-surface-top: var(--nx-tile-dark-top);
+  --ws-surface-code: var(--nx-app-terminal);
+  --ws-line: var(--nx-line-2);
+  --ws-text: var(--nx-text);
+  --ws-muted: var(--nx-muted);
+  --ws-faint: var(--nx-faint);
+  --ws-accent: var(--nx-hue-apricot); /* @tweak color "Acento" */
+  --ws-mine: var(--nx-hue-mint);
+  --ws-warn: var(--nx-hue-danger);
+  --ws-live: var(--nx-live);
+  --ws-sans: var(--nx-font-sans);
+  --ws-mono: var(--nx-font-mono);
+  --ws-display: 128px;
+  --ws-h1: 88px;
+  --ws-h2: 60px; /* @tweak range 48 76 2 "Título de slide" */
+  --ws-lede: 40px;
+  --ws-body: 34px; /* @tweak range 28 40 1 "Tópicos" */
+  --ws-small: 24px;
+  --ws-label: 24px;
+  --ws-code: 28px;
+  --ws-tracking-display: -0.014em;
+  --ws-tracking-title: -0.008em;
+  --ws-tracking-label: 0.08em;
+  --ws-margin-x: 120px;
+  --ws-margin-y: 96px;
+  --ws-gap-block: 64px;
+  --ws-gap-item: 28px; /* @tweak range 16 48 4 "Espaço entre tópicos" */
+  --ws-gap-col: 64px;
+  --ws-measure: 28em;
+  --ws-radius: var(--nx-radius-card);
+  --ws-border: var(--nx-border-hairline) solid var(--ws-line);
+  --ws-shadow: var(--nx-shadow-product);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ws-bg); color: var(--ws-text); font-family: var(--ws-sans); }
+body { overflow: hidden; }
+
+/* ---------- Slide ---------- */
+section[data-slide] {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--ws-bg);
+  padding: var(--ws-margin-y) var(--ws-margin-x) calc(var(--ws-margin-y) + var(--ws-label) + 48px);
+  display: flex; flex-direction: column;
+  font-size: var(--ws-body); line-height: 1.4;
+}
+aside[data-notes] { display: none; }
+.main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.center { justify-content: center; }
+
+/* Rodapé */
+.foot {
+  position: absolute; left: var(--ws-margin-x); right: var(--ws-margin-x); bottom: var(--ws-margin-y);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline;
+  font-family: var(--ws-mono); font-size: var(--ws-label); font-weight: 500; line-height: 1;
+  letter-spacing: var(--ws-tracking-label); text-transform: uppercase; color: var(--ws-faint);
+}
+.foot .src { text-align: center; }
+.foot > :last-child { text-align: right; }
+
+/* Paginação: < página / total > */
+.foot .pg { display: inline-flex; justify-content: flex-end; align-items: baseline; gap: 12px; }
+.pgb { background: none; border: 0; padding: 0 6px; font: inherit; letter-spacing: 0; color: var(--ws-faint); cursor: pointer; }
+.pgb:hover { color: var(--ws-text); }
+.pgi { width: auto; background: none; border: 0; border-bottom: var(--ws-border); padding: 0 0 4px; font: inherit; letter-spacing: 0; color: var(--ws-muted); text-align: right; }
+.pgi:focus { outline: none; color: var(--ws-text); border-bottom-color: var(--ws-muted); }
+
+/* Barra de progresso na base do slide (clicável para pular) */
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; display: flex; align-items: flex-end; cursor: pointer; }
+.progress::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--ws-line); }
+.progress span { position: relative; display: block; height: 6px; background: var(--ws-muted); }
+
+/* Tipografia */
+.display { font-size: var(--ws-display); font-weight: 300; line-height: 1.02; letter-spacing: var(--ws-tracking-display); }
+.h1 { font-size: var(--ws-h1); font-weight: 300; line-height: 1.05; letter-spacing: var(--ws-tracking-title); }
+h2, .h2 { font-size: var(--ws-h2); font-weight: 400; line-height: 1.1; letter-spacing: var(--ws-tracking-title); }
+.lede { font-size: var(--ws-lede); line-height: 1.3; }
+.small { font-size: var(--ws-small); line-height: 1.4; }
+.label { font-family: var(--ws-mono); font-size: var(--ws-label); font-weight: 500; letter-spacing: var(--ws-tracking-label); text-transform: uppercase; line-height: 1; }
+.muted { color: var(--ws-muted); }
+.faint { color: var(--ws-faint); }
+.accent { color: var(--ws-accent); }
+.warn { color: var(--ws-warn); }
+.mono, code { font-family: var(--ws-mono); }
+code { font-size: 0.92em; }
+h2 + * { margin-top: var(--ws-gap-block); }
+.measure { max-width: var(--ws-measure); }
+
+/* Tópicos */
+ul.pts { list-style: none; display: flex; flex-direction: column; gap: var(--ws-gap-item); max-width: var(--ws-measure); }
+ul.pts > li { padding-left: 1.1em; position: relative; }
+ul.pts > li::before { content: "–"; position: absolute; left: 0; color: var(--ws-faint); }
+ul.pts ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--ws-muted); }
+ul.pts.wide { max-width: none; }
+
+/* Capa */
+.cover .prompt { font-family: var(--ws-mono); font-size: var(--ws-code); color: var(--ws-muted); margin-bottom: 40px; }
+.cursor { display: inline-block; width: 0.6em; height: 1.1em; background: var(--ws-accent); vertical-align: -0.2em; margin-left: 6px; }
+.cover .who { margin-top: 48px; }
+.cover .logo { height: 84px; width: auto; display: block; margin-top: 64px; align-self: flex-start; }
+
+/* Sumário */
+.toc { list-style: none; border-top: var(--ws-border); }
+.toc li { display: grid; grid-template-columns: 200px 1fr; column-gap: 32px; padding: 20px 0; border-bottom: var(--ws-border); align-items: baseline; }
+.toc .n { font-family: var(--ws-mono); font-size: var(--ws-label); color: var(--ws-faint); letter-spacing: var(--ws-tracking-label); }
+.toc .t { font-size: var(--ws-lede); line-height: 1.2; }
+.toc .d { grid-column: 2; font-size: var(--ws-small); color: var(--ws-muted); margin-top: 4px; }
+.toc.tight li { padding: 12px 0; }
+.toc.tight .d { margin-top: 0; }
+.toc.plain li { grid-template-columns: 1fr; }
+.toc.plain .d { grid-column: 1; }
+
+/* Divisor */
+.divider .num { font-family: var(--ws-mono); font-size: var(--ws-display); font-weight: 400; line-height: 1; color: var(--ws-accent); }
+.divider .h1 { margin-top: 32px; max-width: 16em; }
+.divider ul { list-style: none; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 12px 48px; color: var(--ws-muted); }
+
+/* Grids */
+.cols { display: grid; gap: var(--ws-gap-col); grid-template-columns: repeat(var(--n, 2), 1fr); align-items: stretch; }
+
+/* Painel (comparação) */
+.panel {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ws-surface-top) 28%, var(--ws-surface)) 0, var(--ws-surface) 160px);
+  border: var(--ws-border); border-radius: var(--ws-radius); padding: 48px;
+}
+.panel h3 { font-size: var(--ws-lede); font-weight: 400; line-height: 1.2; margin-bottom: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.panel ul.pts { gap: 18px; }
+
+/* Marcadores */
+.mine { display: inline-flex; align-items: center; gap: 12px; font-family: var(--ws-mono); font-size: var(--ws-label); font-weight: 500; letter-spacing: var(--ws-tracking-label); color: var(--ws-mine); line-height: 1; }
+.mine::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ws-mine); }
+.avoid { font-family: var(--ws-mono); font-size: var(--ws-label); font-weight: 500; letter-spacing: var(--ws-tracking-label); color: var(--ws-warn); }
+
+/* Estatística */
+.stat .big { font-size: var(--ws-display); font-weight: 300; line-height: 1.02; letter-spacing: var(--ws-tracking-display); }
+.stat .what { font-size: var(--ws-lede); line-height: 1.3; margin-top: 24px; max-width: 22em; }
+.stat .cols { margin-top: 0; }
+.stat .cols .what { font-size: var(--ws-body); }
+
+/* Código */
+.code { background: var(--ws-surface-code); border-radius: var(--ws-radius); box-shadow: var(--ws-shadow); overflow: hidden; font-family: var(--ws-mono); font-size: var(--ws-code); line-height: 1.5; color: var(--nx-syntax-dark-plain); }
+.code .bar { padding: 20px var(--nx-space-40); border-bottom: var(--ws-border); font-size: var(--ws-label); color: var(--ws-faint); letter-spacing: var(--ws-tracking-label); line-height: 1; }
+.code pre { padding: 32px var(--nx-space-40); font: inherit; white-space: pre; }
+.dim { opacity: var(--nx-opacity-disabled); }
+.k { color: var(--nx-syntax-dark-keyword); } .s { color: var(--nx-syntax-dark-string); }
+.f { color: var(--nx-syntax-dark-function); } .c { color: var(--nx-syntax-dark-comment); } .p { color: var(--nx-syntax-dark-property); }
+.tree .dir { color: var(--ws-text); } .tree .file { color: var(--ws-muted); } .tree .cm { color: var(--ws-faint); }
+.tree .accent { color: var(--ws-accent); }
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: var(--ws-gap-col); align-items: center; }
+
+/* Checklist */
+ul.check { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+ul.check li { padding-left: 80px; text-indent: -80px; }
+ul.check li::before { content: "[x]"; display: inline-block; width: 80px; text-indent: 0; font-family: var(--ws-mono); font-size: var(--ws-code); color: var(--ws-mine); }
+
+/* Logos */
+.logos { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center; }
+.logo-item { display: flex; align-items: center; gap: 16px; font-size: var(--ws-body); }
+.logo-item img { width: 48px; height: 48px; }
+.logo-item .txt { width: 48px; height: 48px; border: var(--ws-border); border-radius: 12px; display: grid; place-items: center; font-family: var(--ws-mono); font-size: var(--ws-small); color: var(--ws-muted); }
+.ico { width: 40px; height: 40px; }
+
+/* Título com logo (ex.: Nexus) */
+.brand-title { display: flex; align-items: center; gap: 28px; }
+.brand-title { margin-top: -24px; margin-bottom: -24px; } /* o SVG tem margem interna; compensa para o título ficar na mesma linha dos outros slides */
+.brand-title img { height: 112px; width: auto; display: block; margin-left: -4px; }
+.brand-title .mine { margin-left: 8px; }
+
+/* Separação de concerns: coluna do caminho mais larga */
+.toc.concerns li { grid-template-columns: 420px 1fr; padding: 22px 0; }
+.toc.concerns li { align-items: start; }
+.toc.concerns .d { font-size: var(--ws-body); margin-top: 6px; }
+.toc.concerns .n { grid-row: span 2; font-size: var(--ws-code); color: var(--ws-text); letter-spacing: 0; line-height: 1.4; }
+.toc.concerns .n code { font-size: 1em; }
+
+/* Fluxo em passos (01 → 06) */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); border-top: var(--ws-border); counter-reset: none; }
+.steps li { position: relative; padding: 32px 24px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.steps li + li { padding-left: 24px; border-left: var(--ws-border); }
+.steps .sn { font-family: var(--ws-mono); font-size: var(--ws-label); color: var(--ws-faint); letter-spacing: var(--ws-tracking-label); }
+.steps .st { font-size: var(--ws-body); font-weight: 500; line-height: 1.2; }
+.steps .sf { font-family: var(--ws-mono); font-size: var(--ws-small); color: var(--ws-text); line-height: 1.4; }
+.steps .sr { font-size: var(--ws-small); color: var(--ws-muted); line-height: 1.4; margin-top: auto; padding-top: 8px; }
+.steps li { padding-bottom: 28px; }
+.steps.three { grid-template-columns: repeat(3, 1fr); }
+.steps.three li { gap: 20px; }
+.steps.three .st { font-size: var(--ws-lede); }
+.steps.three .sf { font-size: var(--ws-code); }
+.steps.three .sr { font-size: var(--ws-body); margin-top: 0; }
+
+/* Grade de recursos (título + uma frase) */
+.feat { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--ws-gap-col); border-top: var(--ws-border); }
+.feat > div { padding: 32px 0; border-bottom: var(--ws-border); display: flex; flex-direction: column; gap: 12px; }
+.feat.four { grid-template-columns: repeat(4, 1fr); column-gap: 48px; }
+.feat.four > div { padding: 24px 0; gap: 8px; }
+.feat.four .fd { font-size: var(--ws-small); line-height: 1.4; }
+.feat .more { grid-column: span 3; justify-content: center; }
+.feat .more .ft { color: var(--ws-muted); font-weight: 400; }
+.feat .more .ft::before { content: "+ "; font-family: var(--ws-mono); color: var(--ws-faint); }
+.feat .ft { font-size: var(--ws-body); font-weight: 500; line-height: 1.2; }
+.feat .fd { color: var(--ws-muted); font-size: var(--ws-body); line-height: 1.35; }
+
+/* Grade de estatísticas (vários números num slide) */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--ws-gap-col); border-top: var(--ws-border); }
+.stats > div { padding: 32px 0; border-bottom: var(--ws-border); display: flex; flex-direction: column; }
+.stats .n { font-size: var(--ws-h1); font-weight: 300; line-height: 1; letter-spacing: var(--ws-tracking-title); }
+.stats .w { margin-top: 16px; line-height: 1.3; }
+.stats .x { font-size: var(--ws-small); color: var(--ws-muted); margin-top: 6px; }
+.stats .label { margin-top: auto; padding-top: 20px; color: var(--ws-faint); }
+
+/* Lista de ferramentas com logo (logo · nome · descrição) */
+ul.tools { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+ul.tools img { border-radius: 16px; }
+ul.tools .tl { color: inherit; text-decoration: none; }
+a.tl:hover .tn, a.ref:hover { text-decoration: underline; text-decoration-color: var(--ws-muted); text-underline-offset: 6px; }
+a.ref { color: inherit; text-decoration: none; }
+ul.tools .tl { display: grid; grid-template-columns: 72px 1fr; column-gap: 28px; row-gap: 4px; align-items: center; }
+ul.tools img, ul.tools .txt { grid-row: span 2; width: 72px; height: 72px; }
+ul.tools .txt { border: var(--ws-border); border-radius: 16px; display: grid; place-items: center; font-family: var(--ws-mono); font-size: var(--ws-small); color: var(--ws-muted); }
+ul.tools .tn { font-family: var(--ws-mono); font-size: var(--ws-code); line-height: 1.2; }
+ul.tools .td { font-size: var(--ws-small); color: var(--ws-muted); line-height: 1.35; }
+
+/* Lista de repositórios */
+.repos { list-style: none; border-top: var(--ws-border); }
+.repos li { display: grid; grid-template-columns: 420px 1fr; gap: 32px; padding: 22px 0; border-bottom: var(--ws-border); align-items: baseline; }
+.repos .r { font-family: var(--ws-mono); font-size: var(--ws-code); }
+.repos .d { color: var(--ws-muted); font-size: var(--ws-body); line-height: 1.3; }
+.repos.contacts li { grid-template-columns: 300px 1fr; padding: 14px 0; align-items: center; }
+.repos.contacts .r { display: flex; align-items: center; gap: 20px; }
+.repos.contacts .ico { width: 32px; height: 32px; }
+
+/* Meme */
+.meme .main { align-items: center; justify-content: center; }
+.meme img { display: block; border-radius: var(--ws-radius); max-width: 100%; max-height: 100%; }
+
+/* Curva desenhada */
+.curve { position: relative; width: 1680px; height: 816px; }
+.curve svg { position: absolute; inset: 0; }
+.curve .tag { position: absolute; font-size: var(--ws-lede); line-height: 1.25; text-align: center; width: 520px; }
+
+/* Ao vivo */
+.live { display: inline-flex; align-items: center; gap: 16px; font-family: var(--ws-mono); font-size: var(--ws-label); font-weight: 500; letter-spacing: var(--ws-tracking-label); color: var(--ws-live); }
+.live::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--ws-live); }
+.qr { width: 360px; height: 360px; display: block; border-radius: 8px; }
+
+/* Perguntas */
+.q .h1 { font-size: var(--ws-h1); }
+
+/* Fluxo (setas) */
+.flow { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-family: var(--ws-mono); font-size: var(--ws-code); }
+.flow .node { border: var(--ws-border); border-radius: var(--ws-radius); padding: 18px 28px; background: var(--ws-surface); }
+.flow .arrow { color: var(--ws-faint); }
+
+/* ---------- Visualizador local ---------- */
+#stage { position: fixed; inset: 0; display: grid; place-items: center; }
+#stage section[data-slide] { position: absolute; left: 50%; top: 50%; transform-origin: center; display: none; }
+#stage section[data-slide].on { display: flex; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; background: var(--ws-surface); border-top: var(--ws-border); color: var(--ws-muted); padding: 20px 32px; font-size: 18px; line-height: 1.5; display: none; z-index: 5; }
+#notes.on { display: block; }
+#notes b { color: var(--ws-text); font-weight: 500; }
+body.all { overflow: auto; }
+body.all #stage { position: static; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+body.all #stage .cell { width: 480px; height: 270px; position: relative; overflow: hidden; border: var(--ws-border); }
+body.all #stage section[data-slide] { display: flex; position: absolute; left: 0; top: 0; transform: scale(0.25); transform-origin: 0 0; }
+#check { position: fixed; top: 0; left: 0; z-index: 9; background: var(--ws-bg); color: var(--ws-text); font: 14px var(--ws-mono); padding: 6px 10px; white-space: pre; }
+
+/* ---------- PDF (`just pdf` ou Ctrl+P): um slide 1920×1080 por página ---------- */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { overflow: visible; }
+  #stage { position: static; display: block; }
+  #stage section[data-slide] { display: flex !important; position: relative; left: auto; top: auto; transform: none !important; break-after: page; }
+  #stage section[data-slide]:last-child { break-after: auto; }
+  #notes, #check, .pgb { display: none !important; }
+  .pgi { border: 0; background: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ===================== ABERTURA ===================== -->
+
+<section data-slide="Capa" class="cover">
+  <div class="main center">
+    <div class="prompt">~/hackathon $ just up<span class="cursor"></span></div>
+    <div class="display">Agentic Coding<br>para Hackathons</div>
+    <div class="lede muted who">Ruy Vieira · Treinamento COlabs · 05/12/2026</div>
+    <img class="logo" src="../assets/logos/colabs-color.png" alt="COlabs">
+  </div>
+  <footer class="foot"><span></span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Boas-vindas. Apresentação rápida: quem eu sou e por que este tema. Hoje é sobre usar agentes de código num hackathon sem perder velocidade.</aside>
+</section>
+
+<section data-slide="Sumário">
+  <div class="main">
+    <h2>O que vamos ver hoje</h2>
+    <ol class="toc tight plain">
+      <li><span class="t">Hackathon é Extreme Programming</span><span class="d">O ambiente, o que muda e como a IA está mudando a indústria.</span></li>
+      <li><span class="t">Seu setup de agentic coding</span><span class="d">Harnesses, meta-harnesses, MCPs, skills e o que levar.</span></li>
+      <li><span class="t">Decisões que escalam</span><span class="d">Linguagens, frameworks, design systems, repositórios, PRs e CI.</span></li>
+      <li><span class="t">Um comando para tudo</span><span class="d">Just, Docker, Compose e scaffolds pré-hackathon.</span></li>
+      <li><span class="t">Deploy desde a primeira hora</span><span class="d">Infra pronta e IaC com OpenTofu.</span></li>
+      <li><span class="t">Como escrever um bom prompt (ou não)</span><span class="d">Sweet spot, contexto e liberdade para a IA.</span></li>
+    </ol>
+  </div>
+  <footer class="foot"><span>Abertura</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Seis sessões. Cada uma é uma prática do XP aplicada com IA. Não ler a lista, só passar por ela.</aside>
+</section>
+
+<section data-slide="Estrutura">
+  <div class="main">
+    <h2>Como vai funcionar</h2>
+    <div class="split" style="grid-template-columns: 1fr auto">
+      <ul class="pts">
+        <li>6 sessões, em cerca de 1h30.</li>
+        <li>Perguntas rápidas ao fim de cada sessão.</li>
+        <li>Perguntas longas e discussão aberta no final.</li>
+        <li>Slides, PDF e arquivos no QR code ao lado.</li>
+      </ul>
+      <div>
+        <img class="qr" style="margin:0 auto" src="icons/qr-arquivos.svg" alt="QR code dos arquivos da apresentação">
+        <p class="mono small muted" style="margin-top:20px;text-align:center"><a class="ref" href="https://rfluid.astervia.tech/files/#/workshops/2026-12-05-agentic-coding-hackathons" target="_blank" rel="noopener">rfluid.astervia.tech/files/#/workshops/<br>2026-12-05-agentic-coding-hackathons</a></p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Abertura</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Combinar as regras: 2 min de perguntas ao fim de cada sessão; o que for longo fica para os 5 min finais. Avisar que slides e arquivos ficam no QR code, então ninguém precisa fotografar slide.</aside>
+</section>
+
+<!-- ===================== SESSÃO 0 ===================== -->
+
+<section data-slide="Hackathon é XP" class="divider">
+  <div class="main center">
+    <div class="h1">Hackathon é Extreme Programming</div>
+    <ul class="lede"><li>O ambiente</li><li>O que muda</li><li>A IA na indústria</li></ul>
+  </div>
+  <footer class="foot"><span>Hackathon é XP</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>8 minutos, com 2 de perguntas.</aside>
+</section>
+
+<section data-slide="XP no limite">
+  <div class="main">
+    <h2>Hackathon é XP levado ao limite</h2>
+    <ul class="pts">
+      <li>XP (Kent Beck): ciclos curtos, entrega contínua, time pequeno e código de todos.</li>
+      <li>No hackathon: 24 a 48 horas.</li>
+      <li>O escopo muda no meio do caminho.</li>
+      <li>A entrega é a demo.</li>
+    </ul>
+  </div>
+  <footer class="foot"><span>Hackathon é XP</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>XP é a metodologia de Kent Beck. Hackathon tem tudo dela, só que comprimido em um fim de semana.</aside>
+</section>
+
+<section data-slide="Práticas XP no workshop">
+  <div class="main">
+    <h2>Cada parte de hoje é uma prática do XP</h2>
+    <ol class="toc plain">
+      <li><span class="t">Pair programming <span class="muted">· humano + agente</span></span></li>
+      <li><span class="t">Coding standards <span class="muted">· mesma file structure</span></span></li>
+      <li><span class="t">Collective code ownership <span class="muted">· repo organizado, PRs leves</span></span></li>
+      <li><span class="t">Continuous integration <span class="muted">· CI enxuta, <code>just check</code></span></span></li>
+      <li><span class="t">Small releases <span class="muted">· deploy na primeira hora</span></span></li>
+    </ol>
+  </div>
+  <footer class="foot"><span>Hackathon é XP</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Este é o fio condutor. Voltar a este slide mentalmente em cada sessão.</aside>
+</section>
+
+<section data-slide="O que muda">
+  <div class="main">
+    <h2>O que muda nesse ambiente</h2>
+    <ul class="pts">
+      <li>Velocidade de feedback vale mais que perfeição.</li>
+      <li>O gargalo é coordenar pessoas, não digitar.</li>
+      <li>Dívida técnica é aceitável. Código que não roda na demo, não.</li>
+    </ul>
+  </div>
+  <footer class="foot"><span>Hackathon é XP</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Com agentes, digitar ficou barato. O que continua caro é o time concordar e integrar.</aside>
+</section>
+
+<section data-slide="A IA na indústria">
+  <div class="main">
+    <h2>Como a IA está mudando a indústria</h2>
+    <div class="stats">
+      <div><span class="n">90%</span><span class="w">usam agentes de código toda semana</span><span class="label">JetBrains 2026</span></div>
+      <div><span class="n">68%</span><span class="w">usam agentes todo dia</span><span class="label">JetBrains 2026</span></div>
+      <div><span class="n accent">~47%</span><span class="w">do código é escrito só por agentes</span><span class="x">~38% com assistência de IA, ~27% à mão</span><span class="label">JetBrains 2026</span></div>
+      <div><span class="n">42%</span><span class="w">do código commitado vem de IA</span><span class="x">expectativa de 65% em 2027</span><span class="label">Sonar</span></div>
+      <div><span class="n">~30%</span><span class="w">do código mergeado é atribuído à IA</span><span class="x">500+ organizações</span><span class="label">DX · Q1 2026</span></div>
+      <div><span class="n warn">1,7×</span><span class="w">mais problemas em PRs com coautoria de IA</span><span class="label">CodeRabbit</span></div>
+    </div>
+  </div>
+  <footer class="foot"><span>Hackathon é XP</span><span class="src">Fontes: JetBrains DevEco 2026 · Sonar · DX · CodeRabbit</span><span class="pg"></span></footer>
+  <aside data-notes><b>JetBrains Developer Ecosystem Survey 2026</b> (15 mil+ devs, maio a julho de 2026). <b>Conferir 90%/68% na fonte antes do evento.</b> 47/38/27 passa de 100% porque as respostas eram por faixas e a média usa o ponto médio. Um em cada cinco devs não escreve código sem IA; ~22% têm mais de 80% gerado por agentes; Go, JS e TS lideram (54–55%).<br><b>Sonar e DX:</b> medições diferentes (commitado × mergeado), mesma direção.<br><b>1,7×:</b> CodeRabbit, 470 PRs open source, citado por Addy Osmani. Velocidade sem revisão vira retrabalho; gancho para PRs e revisão.</aside>
+</section>
+
+<section data-slide="Objetivo">
+  <div class="main center">
+    <p class="h1 measure">Usar IA num ambiente de XP para o time gastar as horas <span class="accent">no produto</span>.</p>
+    <p class="lede muted" style="margin-top:48px">Setup, stack, organização do time, automação e deploy.</p>
+  </div>
+  <footer class="foot"><span>Hackathon é XP</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Objetivo do workshop. Tudo o que vem depois serve para tirar setup e atrito do caminho.</aside>
+</section>
+
+<section data-slide="Perguntas" class="q">
+  <div class="main center"><div class="h1">Perguntas?</div></div>
+  <footer class="foot"><span>Hackathon é XP</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>2 minutos. Perguntas longas ficam para o final.</aside>
+</section>
+
+<!-- ===================== SESSÃO 1 ===================== -->
+
+<section data-slide="Setup" class="divider">
+  <div class="main center">
+    <div class="h1">Seu setup de agentic coding</div>
+    <ul class="lede"><li>Harnesses</li><li>Meta-harnesses</li><li>MCPs e skills</li><li>O que levar</li></ul>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>15 minutos, com 2 de perguntas. Prática XP: pair programming, humano + agente.</aside>
+</section>
+
+<section data-slide="Harnesses">
+  <div class="main">
+    <h2>O que é um harness</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>Harness, no geral</h3>
+        <ul class="pts">
+          <li>A estrutura em volta de algo que aproveita e controla a força dele.</li>
+          <li class="muted">Ex.: o arreio do cavalo, o test harness que roda o código.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>AI harness</h3>
+        <ul class="pts">
+          <li>O software em volta do modelo que transforma ele em agente.</li>
+          <li class="muted">Loop + ferramentas + contexto + permissões.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="label faint" style="margin-top:64px;margin-bottom:28px">Exemplos de AI harness</p>
+    <div class="logos">
+      <span class="logo-item"><img src="icons/claude.svg" alt="">Claude Code</span>
+      <span class="logo-item"><span class="txt">&gt;_</span>Codex CLI</span>
+      <span class="logo-item"><img src="icons/googlegemini.svg" alt="">Gemini CLI</span>
+      <span class="logo-item"><img src="icons/cursor.svg" alt="">Cursor</span>
+      <span class="logo-item"><img src="icons/opencode.svg" alt="">OpenCode</span>
+    </div>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes><b>Harness</b> em inglês é o arreio: o equipamento que prende o cavalo à carroça e transforma a força dele em trabalho dirigido. Em software o termo já existia (test harness: a estrutura que roda o código sob teste). <b>AI harness</b>: o modelo é o cérebro, mas sozinho só gera texto; o harness é o que deixa ele agir: roda o loop, chama ferramentas, lê arquivos, monta o contexto e pede permissão. Mesmo modelo, harness diferente, resultado diferente. Codex CLI está sem logo oficial (pendência).</aside>
+</section>
+
+<section data-slide="Harness × meta-harness">
+  <div class="main">
+    <h2>Harness × meta-harness</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>Harness</h3>
+        <ul class="pts">
+          <li>Um agente trabalhando numa sessão.</li>
+          <li>Você acompanha um fluxo por vez.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Meta-harness</h3>
+        <ul class="pts">
+          <li>Orquestra várias sessões e agentes em paralelo.</li>
+          <li>Worktrees, handoff, revisão e visão do time.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>No hackathon você quer vários agentes em paralelo sem que um pise no outro. É isso que o meta-harness resolve.</aside>
+</section>
+
+<section data-slide="MCPs, skills, subagents">
+  <div class="main">
+    <h2>O que estende o agente</h2>
+    <ol class="toc">
+      <li><span class="n">MCP</span><span class="t">Conecta a sistemas externos</span><span class="d">GitHub, Linear, browser, docs, banco.</span></li>
+      <li><span class="n">Skills</span><span class="t">Instruções empacotadas e reutilizáveis</span><span class="d">Para tarefas que se repetem.</span></li>
+      <li><span class="n">Subagents</span><span class="t">Trabalho paralelo e contexto isolado</span><span class="d">O agente principal delega e recebe só a conclusão.</span></li>
+      <li><span class="n">Regras</span><span class="t"><code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.agent/</code></span><span class="d">O que o agente lê antes de qualquer tarefa.</span></li>
+    </ol>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Quatro peças. Os arquivos de regras são a ponte para a Sessão 3 (justfile + AGENTS.md).</aside>
+</section>
+
+<section data-slide="Nexus">
+  <div class="main">
+    <h2 class="brand-title"><img src="icons/nexus-lockup-white.svg" alt="Nexus"><span class="mine">EU USO</span></h2>
+    <div class="feat four">
+      <div><span class="ft">Sessões em paralelo</span><span class="fd">Cada agente no seu worktree; subsessões devolvem o resultado.</span></div>
+      <div><span class="ft">Cloud sessions</span><span class="fd">Sessões rodando na nuvem, fora da sua máquina.</span></div>
+      <div><span class="ft">Projetos e sessões</span><span class="fd">Sessões organizadas por projeto, com arquivo e agendamento.</span></div>
+      <div><span class="ft">Sidechats</span><span class="fd">Uma conversa paralela sem poluir o contexto da sessão.</span></div>
+      <div><span class="ft">Vários agentes</span><span class="fd">Claude, Codex e outros no mesmo projeto.</span></div>
+      <div><span class="ft">Terminal compartilhado</span><span class="fd">Você vê cada comando, aprova ou assume.</span></div>
+      <div><span class="ft">Browser compartilhado</span><span class="fd">O agente testa a página; você acompanha e assume.</span></div>
+      <div><span class="ft">Artifacts</span><span class="fd">Páginas, slides e telas de design antes do código.</span></div>
+      <div><span class="ft">Conectores</span><span class="fd">GitHub, Linear e Slack sem configurar MCP.</span></div>
+      <div class="more"><span class="ft">E muitas outras features</span></div>
+    </div>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>O que eu uso no dia a dia. Tudo num lugar só: sessões, terminal, browser e worktrees.<br><b>Sessões:</b> cada uma num worktree próprio, então dois agentes não brigam pelo mesmo arquivo; dá para mandar mensagem entre sessões, passar uma sessão adiante (handoff) e agendar sessões.<br><b>Terminal e browser:</b> o que o agente roda fica no histórico e na aba que você está vendo; "Follow agent" mostra o que ele está fazendo.<br><b>Artifacts:</b> telas viram um canvas com variantes e ajustes ao vivo; slides viram deck.<br>Em seguida, demo ao vivo.</aside>
+</section>
+
+<section data-slide="Demo Nexus">
+  <div class="main center">
+    <div class="split" style="grid-template-columns: 1fr auto">
+      <div>
+        <span class="live">AO VIVO</span>
+        <p class="h2" style="margin-top:32px">Vários agentes em paralelo no Nexus</p>
+      </div>
+      <div>
+        <img class="qr" src="icons/qr-nexus.svg" alt="QR code do convite da Nexus">
+        <p class="mono small muted" style="margin-top:20px;text-align:center"><a class="ref" href="https://nexus.inc/r/gmtvxtjvoc" target="_blank" rel="noopener">nexus.inc/r/gmtvxtjvoc</a></p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Demo: abrir duas ou três sessões em worktrees, mostrar terminal e browser compartilhados. Deixar o QR do convite na tela enquanto troca de janela.</aside>
+</section>
+
+<section data-slide="MCPs e skills">
+  <div class="main">
+    <h2>MCPs e skills</h2>
+    <div class="split" style="grid-template-columns: 5fr 7fr; align-items:start">
+      <div>
+        <p class="label faint" style="margin-bottom:32px">MCPs que eu mais uso</p>
+        <ul class="tools">
+          <li><a class="tl" href="https://github.com/upstash/context7" target="_blank" rel="noopener"><span class="txt">C7</span><span class="tn">Context7</span><span class="td">Documentação atualizada de bibliotecas.</span></a></li>
+          <li><a class="tl" href="https://nexus.inc" target="_blank" rel="noopener"><img src="icons/nexus-mark-white.svg" alt=""><span class="tn">Browser da Nexus</span><span class="td">O agente abre e testa a página; você acompanha.</span></a></li>
+          <li><a class="tl" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener"><img src="icons/github.svg" alt=""><span class="tn">GitHub</span><span class="td">PRs, issues e CI.</span></a></li>
+          <li><a class="tl" href="https://linear.app/docs/mcp" target="_blank" rel="noopener"><img src="icons/linear.svg" alt=""><span class="tn">Linear</span><span class="td">Tarefas do time.</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label faint" style="margin-bottom:32px">Skills e ferramentas que eu mais uso</p>
+        <ul class="tools">
+          <li><a class="tl" href="https://github.com/Rfluid/redline" target="_blank" rel="noopener"><img src="icons/tools/redline.svg" alt=""><span class="tn">redline</span><span class="td">Comente no que o agente construiu; ele corrige e responde ali mesmo.</span></a></li>
+          <li><a class="tl" href="https://github.com/Rfluid/mission-control" target="_blank" rel="noopener"><img src="icons/tools/mission-control.svg" alt=""><span class="tn">mission-control</span><span class="td">Uma página ao vivo para cada execução do agente.</span></a></li>
+          <li><a class="tl" href="https://github.com/Rfluid/handoff" target="_blank" rel="noopener"><span class="txt">⇄</span><span class="tn">handoff</span><span class="td">Passa a sessão para outro dispositivo ou agente.</span></a></li>
+          <li><a class="tl" href="https://github.com/Rfluid/aura" target="_blank" rel="noopener"><img src="icons/tools/aura.svg" alt=""><span class="tn">aura</span><span class="td">Quanto cada agente está gastando.</span></a></li>
+          <li><a class="tl" href="https://github.com/rtk-ai/rtk" target="_blank" rel="noopener"><img src="icons/tools/rtk.jpg" alt=""><span class="tn">RTK</span><span class="td">Proxy de CLI que corta os tokens gastos em comandos de dev.</span></a></li>
+          <li><a class="tl" href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener"><img src="icons/tools/caveman.svg" alt=""><span class="tn">caveman</span><span class="td">Respostas e saídas de ferramenta mais curtas: menos tokens.</span></a></li>        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src">Minhas: <a class="ref" href="https://github.com/Rfluid" target="_blank" rel="noopener">github.com/Rfluid</a></span><span class="pg"></span></footer>
+  <aside data-notes><b>MCPs:</b> Context7 resolve o problema do modelo que conhece a versão antiga da biblioteca. <b>Conferir se a lista bate com o uso real.</b><br><b>Minhas ferramentas</b> (todas públicas em github.com/Rfluid): redline, mission-control e handoff são skills; handoff funciona com Claude Code, Codex, Cursor, Antigravity, opencode e Gemini CLI. aura é o Agent Usage Reporter &amp; Analyzer.<br><b>De terceiros:</b> RTK (Rust Token Killer, github.com/rtk-ai/rtk) é um proxy de CLI que filtra a saída de comandos comuns antes de ela chegar ao modelo; o projeto diz economizar 60–90% dos tokens nesses comandos. caveman (github.com/JuliusBrussee/caveman) é skill + proxy local que deixa respostas e saídas de ferramenta mais curtas, com o original recuperável.</aside>
+</section>
+
+<section data-slide="O que levar">
+  <div class="main">
+    <h2>O que levar para o hackathon</h2>
+    <ul class="check">
+      <li>Harness e meta-harness que você já domina.</li>
+      <li>MCPs autenticados e skills instaladas.</li>
+      <li>Arquivo global de regras pessoais.</li>
+      <li>IDE para ler e escrever código na mão.</li>
+      <li>Créditos de API com limite folgado.</li>
+      <li>Scaffolds prontos e testados.</li>
+      <li>Infra de deploy pronta.</li>
+    </ul>
+  </div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Hackathon não é lugar para aprender ferramenta nova. Tudo aqui se resolve antes do evento.</aside>
+</section>
+
+<section data-slide="Perguntas" class="q">
+  <div class="main center"><div class="h1">Perguntas?</div></div>
+  <footer class="foot"><span>Setup</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>2 minutos.</aside>
+</section>
+
+<!-- ===================== SESSÃO 2 ===================== -->
+
+<section data-slide="Decisões que escalam" class="divider">
+  <div class="main center">
+    <div class="h1">Decisões que escalam</div>
+    <ul class="lede"><li>Linguagem e stack</li><li>Repositórios</li><li>PRs</li><li>CI</li></ul>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>16 minutos, com 2 de perguntas. Práticas XP: coding standards, collective code ownership, continuous integration.</aside>
+</section>
+
+<section data-slide="Escolher linguagem">
+  <div class="main">
+    <h2>Como escolher a linguagem</h2>
+    <ul class="pts">
+      <li>Fluência do time.</li>
+      <li>Qualidade da IA naquela linguagem.</li>
+      <li>Tipagem forte: o compilador guia o agente.</li>
+      <li>Ecossistema e frameworks maduros.</li>
+      <li>Facilidade de deploy.</li>
+    </ul>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Qualidade da IA depende do volume de dados de treino. Tipagem forte é feedback grátis para o agente: ele erra, o compilador avisa, ele corrige sozinho.</aside>
+</section>
+
+<section data-slide="Backend">
+  <div class="main">
+    <h2>Backend, CLIs e apps nativos <span class="mine" style="vertical-align:middle;margin-left:16px">EU USO</span></h2>
+    <div class="cols">
+      <div class="panel">
+        <h3><img class="ico" src="icons/go.svg" alt="">Go</h3>
+        <ul class="pts"><li>Fiber (HTTP)</li><li>GORM (ORM)</li></ul>
+      </div>
+      <div class="panel">
+        <h3><img class="ico" src="icons/rust.svg" alt="">Rust</h3>
+        <ul class="pts"><li>Axum (HTTP) e Diesel (ORM)</li><li>Clap (CLI) e GPUI (desktop)</li></ul>
+      </div>
+    </div>
+    <p class="lede muted" style="margin-top:48px">Tipagem forte, compilador que corrige o agente, binário único.</p>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Binário único é deploy trivial: copia e roda.</aside>
+</section>
+
+<section data-slide="Frontend">
+  <div class="main">
+    <h2>Frontend e mobile <span class="mine" style="vertical-align:middle;margin-left:16px">EU USO</span></h2>
+    <ul class="pts">
+      <li>No front, eu vou de TypeScript. Fora dele, prefiro Go ou Rust.</li>
+      <li>Na mão, gosto de Angular. Com IA, uso React: os modelos escrevem React muito bem.</li>
+      <li>Para mobile, Tauri ou Expo: o mesmo front web vira app, ou React Native com o mesmo React.</li>
+    </ul>
+    <div class="logos" style="margin-top:64px">
+      <span class="logo-item"><img src="icons/typescript.svg" alt="">TypeScript</span>
+      <span class="logo-item"><img src="icons/react.svg" alt="">React</span>
+      <span class="logo-item"><img src="icons/angular.svg" alt="">Angular</span>
+      <span class="logo-item"><img src="icons/tauri.svg" alt="">Tauri</span>
+      <span class="logo-item"><img src="icons/expo.svg" alt="">Expo</span>
+    </div>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>É o que eu uso, não regra. A escolha muda quando o agente escreve a maior parte: vale a stack que o modelo domina. Mobile: Tauri 2 gera app para iOS e Android a partir do mesmo front web, com a lógica nativa em Rust. Expo é React Native: componentes nativos de verdade, escritos com o mesmo React que os modelos já dominam.</aside>
+</section>
+
+<section data-slide="Arquitetura e documentação">
+  <div class="main">
+    <div class="split" style="grid-template-columns: 1fr 1fr">
+      <div>
+        <h2>Arquitetura e documentação</h2>
+        <ul class="pts" style="margin-top:56px">
+          <li>Tudo que humano e agente precisam saber fica em <code>docs/</code>.</li>
+          <li>Arquitetura, decisões, convenções e como rodar o projeto.</li>
+          <li>Toda decisão considera <code>docs/</code> antes de mudar o código.</li>
+          <li>Decidiu algo novo? Atualiza <code>docs/</code> no mesmo PR.</li>
+        </ul>
+      </div>
+      <div class="code tree">
+        <div class="bar">docs/</div>
+<pre><span class="file accent">architecture.md</span>   <span class="cm"># peças e como conversam</span>
+<span class="dir">decisions/</span>        <span class="cm"># por que escolhemos</span>
+  <span class="file">001-monorepo.md</span>
+  <span class="file">002-auth.md</span>
+<span class="file">conventions.md</span>    <span class="cm"># padrões do código</span>
+<span class="file">api.md</span>            <span class="cm"># contratos entre partes</span>
+<span class="file">running.md</span>        <span class="cm"># como subir e testar</span>
+<span class="file">glossary.md</span>       <span class="cm"># termos do produto</span></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Documentação não é para depois: é o que o agente lê para decidir. Sem ela, cada agente reinventa a arquitetura do zero a cada tarefa. Regra simples: decisão nova muda <code>docs/</code> no mesmo PR, senão o próximo agente decide em cima de informação velha. Estrutura ilustrativa; o importante é ter um lugar só, que todo mundo (humano e agente) conhece.</aside>
+</section>
+
+<section data-slide="Design system">
+  <div class="main">
+    <div class="split" style="grid-template-columns: 1fr 1fr">
+      <div>
+        <h2>Design system: gere durante o evento</h2>
+        <ul class="pts" style="margin-top:56px">
+          <li>O produto costuma nascer no evento. O design system nasce junto.</li>
+          <li>Escolha um pronto, ou gere o seu numa pasta <code>design/</code>.</li>
+          <li>Um HTML para navegar e telas para ver os componentes juntos.</li>
+          <li>Regras de uso para o agente e para o humano.</li>
+          <li>Eu gero o meu com um Nexus design artifact. <span class="mine" style="margin-left:8px">EU USO</span></li>
+        </ul>
+      </div>
+      <div class="code tree">
+        <div class="bar">design/</div>
+<pre><span class="file">README.md</span>       <span class="cm"># filosofia</span>
+<span class="file accent">rules.md</span>        <span class="cm"># como agente e humano usam</span>
+<span class="file">tokens.css</span>      <span class="cm"># cor, tipo, espaço</span>
+<span class="file">components.md</span>   <span class="cm"># cada componente</span>
+<span class="file">index.html</span>      <span class="cm"># navegar o sistema</span>
+<span class="dir">screens/</span>        <span class="cm"># telas de exemplo</span>
+  <span class="file">login.html</span>
+  <span class="file">dashboard.html</span></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Não precisa ser antes do evento: o produto costuma ser pensado lá, então o design system nasce junto com ele, nas primeiras horas. Duas saídas: um pronto, ou um gerado para o projeto em <code>design/</code>, com um HTML que mostra tudo e telas de exemplo que provam como os componentes se comportam juntos. Eu gero o meu com um Nexus design artifact (telas como canvas, com variantes e ajustes ao vivo) e salvo o resultado no repo.<br><b>O que faz funcionar são as regras de uso</b> (exemplos): o agente lê <code>design/</code> antes de mexer em UI; só tokens, nada de cor ou tamanho solto; componente novo entra no design system antes de entrar na tela; mudança de token passa por um humano. Com isso, o agente de qualquer pessoa do time gera a mesma UI. Este workshop tem um (na pasta <code>.design/</code>, nome antigo do mesmo padrão).</aside>
+</section>
+
+<section data-slide="Separação de concerns">
+  <div class="main">
+    <h2>Como eu separo as coisas no repo <span class="mine" style="vertical-align:middle;margin-left:16px">EU USO</span></h2>
+    <ol class="toc concerns">
+      <li><span class="n"><code>.agent/</code><br><code>AGENT.md</code> <code>AGENTS.md</code></span><span class="t">Comportamento do agente</span><span class="d">Regras estritas, skills, MCPs e workflows.</span></li>
+      <li><span class="n"><code>.mcp.json</code> → <code>.agent/</code></span><span class="t">MCPs do projeto</span><span class="d">Cada harness pede o arquivo num lugar; todos são symlinks para <code>.agent/</code>.</span></li>
+      <li><span class="n"><code>docs/</code></span><span class="t">Documentação do projeto</span><span class="d">Arquitetura, decisões, convenções e como rodar.</span></li>
+      <li><span class="n"><code>design/</code></span><span class="t">Design system</span><span class="d">Tokens, componentes, regras de uso e telas de exemplo.</span></li>
+    </ol>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Uma pasta por assunto, e nada se repete. <code>.agent/</code> diz <b>como o agente se comporta</b>; <code>docs/</code> diz <b>o que o projeto é</b>; <code>design/</code> diz <b>como ele parece</b>. <code>AGENT.md</code>/<code>AGENTS.md</code> são só a porta de entrada que cada harness procura, e apontam para <code>.agent/</code>. Os arquivos de MCP escopados ao projeto (<code>.mcp.json</code>, <code>.cursor/mcp.json</code>...) ficam onde cada harness espera, mas como symlinks para <code>.agent/</code>: uma fonte da verdade, qualquer harness.</aside>
+</section>
+
+<section data-slide="Fluxo do agente">
+  <div class="main">
+    <h2>Como as regras guiam cada tarefa do agente</h2>
+    <ol class="steps">
+      <li><span class="sn">01 →</span><span class="st">Lê as regras</span><span class="sf">AGENTS.md<br>.agent/</span><span class="sr">Toda tarefa começa aqui.</span></li>
+      <li><span class="sn">02 →</span><span class="st">Entende o projeto</span><span class="sf">docs/</span><span class="sr">Decide em cima da arquitetura escrita.</span></li>
+      <li><span class="sn">03 →</span><span class="st">Segue o visual</span><span class="sf">design/</span><span class="sr">Só tokens e componentes do sistema.</span></li>
+      <li><span class="sn">04 →</span><span class="st">Implementa</span><span class="sf">skills · MCPs</span><span class="sr">Usa o que o projeto já tem.</span></li>
+      <li><span class="sn">05 →</span><span class="st">Verifica</span><span class="sf">just check</span><span class="sr">Não entrega sem passar.</span></li>
+      <li><span class="sn">06</span><span class="st">Registra</span><span class="sf">docs/<br>design/</span><span class="sr">Decisão nova muda docs/ no mesmo PR.</span></li>
+    </ol>
+    <p class="lede measure" style="margin-top:80px">Chegue com esse fluxo pronto no scaffold, <span class="accent">testado e funcionando</span>.</p>
+    <p class="lede muted measure" style="margin-top:16px">Começar do zero no hackathon é um passo atrás.</p>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>O fluxo que as regras em <code>AGENTS.md</code>/<code>.agent/</code> impõem a cada tarefa: (1) ler as regras e as skills; (2) ler <code>docs/</code> antes de decidir qualquer coisa de arquitetura; (3) se mexer em UI, seguir <code>design/</code>; (4) implementar usando as skills e MCPs do projeto; (5) rodar <code>just check</code> antes de dizer que terminou; (6) atualizar <code>docs/</code> (e <code>design/</code>, se mudou) no mesmo PR.<br>Cada pessoa precisa saber montar esse fluxo, e ele já tem que vir no scaffold, testado: rode uma tarefa de ponta a ponta com o agente antes do evento e veja se ele segue cada passo. Chegar querendo construir isso do zero é um passo atrás.</aside>
+</section>
+
+<section data-slide="Mesma file structure">
+  <div class="main">
+    <div class="split" style="grid-template-columns: 1fr 1fr">
+      <div>
+        <h2>Todos com a mesma file structure</h2>
+        <p class="label faint" style="margin-top:56px;margin-bottom:24px">O que é</p>
+        <ul class="pts">
+          <li>Mesmas pastas e nomes em todo repo do time.</li>
+          <li>Um lugar fixo para regras, docs e comandos.</li>
+        </ul>
+        <p class="label faint" style="margin-top:40px;margin-bottom:24px">Por que</p>
+        <ul class="pts">
+          <li>O agente acha tudo sem procurar.</li>
+          <li>Ninguém reaprende o repo ao trocar de parte.</li>
+          <li>Scaffold, CI e regras funcionam igual em todo projeto.</li>
+        </ul>
+      </div>
+      <div class="code tree">
+        <div class="bar">hackathon/</div>
+<pre><span class="dir">.agent/</span>       <span class="cm"># comportamento do agente</span>
+<span class="dir">api/</span>          <span class="cm"># backend</span>
+<span class="dir">web/</span>          <span class="cm"># frontend</span>
+<span class="dir">infra/</span>        <span class="cm"># OpenTofu</span>
+<span class="dir">docs/</span>         <span class="cm"># arquitetura e decisões</span>
+<span class="dir">design/</span>       <span class="cm"># design system</span>
+<span class="file">AGENTS.md</span>     <span class="cm"># entrada das regras</span>
+<span class="file">compose.yaml</span>
+<span class="file">justfile</span>      <span class="cm"># entrypoint</span></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Coding standards do XP. <b>O que é:</b> todo repo do time (e todo projeto seu) com a mesma árvore de pastas e os mesmos nomes: <code>.agent/</code>, <code>docs/</code>, <code>design/</code>, <code>infra/</code>, <code>justfile</code>. <b>Por que:</b> o agente não gasta contexto procurando onde as coisas estão, e as regras dele (leia <code>docs/</code>, siga <code>design/</code>, rode <code>just check</code>) valem em qualquer repo; a pessoa que sai do front para ajudar no back não reaprende nada; e scaffold, CI e regras do agente são reaproveitados sem adaptação. Exemplo genérico, sem stack específica.</aside>
+</section>
+
+<section data-slide="Monorepo × multi-repo">
+  <div class="main">
+    <h2>Monorepo × múltiplos repos</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>Monorepo</h3>
+        <ul class="pts">
+          <li>O agente vê front, back e infra juntos.</li>
+          <li>Uma PR muda tudo de uma vez.</li>
+          <li>Uma CI só.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Múltiplos repos</h3>
+        <ul class="pts">
+          <li>Fronteiras claras entre partes.</li>
+          <li>Permissões e deploys separados.</li>
+          <li>Mais coordenação entre PRs.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:40px">Avançado: dá para ter os dois com git submodules (próximo slide).</p>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Num hackathon de 24–48h, monorepo costuma ganhar. Se o time precisa de repos separados, o próximo slide mostra como juntar com submodules.</aside>
+</section>
+
+<section data-slide="Git submodules">
+  <div class="main">
+    <div class="split" style="grid-template-columns: 1fr 1fr">
+      <div>
+        <h2>Avançado: git submodules</h2>
+        <ul class="pts" style="margin-top:56px">
+          <li>Um repo principal aponta para os outros.</li>
+          <li>Cada parte mantém repo e permissões.</li>
+          <li>O agente abre o principal e vê tudo.</li>
+          <li>Regras e design system reaproveitados entre projetos.</li>
+          <li><code>just sync</code> esconde os comandos.</li>
+        </ul>
+        <p class="body" style="margin-top:40px"><span class="avoid">EVITE</span> <span class="muted">clonar sem <code>--recursive</code>.</span></p>
+      </div>
+      <div class="code tree">
+        <div class="bar">hackathon/</div>
+<pre><span class="file accent">.gitmodules</span>   <span class="cm"># lista os submodules</span>
+<span class="dir">.agent/</span>       <span class="cm"># → agent-rules.git</span>
+<span class="dir">design/</span>       <span class="cm"># → design-system.git</span>
+<span class="dir">api/</span>          <span class="cm"># → api.git</span>
+<span class="dir">web/</span>          <span class="cm"># → web.git</span>
+<span class="dir">docs/</span>         <span class="cm"># do repo principal</span>
+<span class="file">AGENTS.md</span>
+<span class="file">justfile</span>      <span class="cm"># sync: git submodule</span>
+              <span class="cm">#   update --init --recursive</span></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Tópico avançado. O repo principal guarda só ponteiros (um commit de cada submodule) em .gitmodules. Vantagem: cada parte tem seu repo e suas permissões, e .agent/ e design/ podem ser reaproveitados entre hackathons. O agente trabalha a partir do principal e enxerga tudo. Armadilhas: clonar sem --recursive deixa pastas vazias; depois de mudar um submodule é preciso commitar o novo ponteiro no principal, senão o time puxa versão velha. Esconda os comandos num `just sync`.</aside>
+</section>
+
+<section data-slide="Escopo da revisão">
+  <div class="main">
+    <h2>PRs: o escopo da revisão</h2>
+    <p class="lede muted" style="margin-top:32px">Cenário comum: uma pessoa domina a stack e sabe o jeito certo.</p>
+    <div class="cols" style="margin-top:56px">
+      <div>
+        <p class="label faint" style="margin-bottom:24px">Revise</p>
+        <ul class="pts">
+          <li>Segue os padrões do projeto e da indústria?</li>
+          <li>Respeita a arquitetura de <code>docs/</code>?</li>
+          <li>Está no lugar certo da file structure?</li>
+          <li>PR pequeno, um assunto só.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label faint" style="margin-bottom:24px">Deixe para a CI e o agente</p>
+        <ul class="pts">
+          <li>Estilo e formatação: o lint resolve.</li>
+          <li>Comentário linha a linha.</li>
+          <li>O que os testes já cobrem.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="body muted" style="margin-top:48px">Com a IA gerando volume, há quem diga que o review vale mais, e quem diga que vale menos.</p>
+    <p class="lede" style="margin-top:16px">Eu acho que ele tem um lugar <span class="accent">importante</span>: alinha o time, espalha o conhecimento e mantém o código de todos.</p>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Quem domina a stack revisa direção, não vírgula. Linhas gerais, não linha a linha. Collective code ownership do XP. Lembrar do 1,7× da Sessão 0.</aside>
+</section>
+
+<section data-slide="CI">
+  <div class="main">
+    <h2>CI em ambiente de XP</h2>
+    <div class="cols">
+      <div>
+        <p class="label faint" style="margin-bottom:32px">Entra</p>
+        <ul class="pts"><li>Build, lint e testes rápidos.</li><li>Poucos minutos.</li></ul>
+      </div>
+      <div>
+        <p class="label faint" style="margin-bottom:32px">Fica de fora</p>
+        <ul class="pts"><li>Suítes longas.</li><li>Gates que bloqueiam a demo.</li></ul>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:72px">A CI roda o mesmo comando que você roda local: <code class="accent">just check</code></p>
+  </div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Continuous integration. Gancho direto para a Sessão 3.</aside>
+</section>
+
+<section data-slide="Perguntas" class="q">
+  <div class="main center"><div class="h1">Perguntas?</div></div>
+  <footer class="foot"><span>Decisões que escalam</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>2 minutos.</aside>
+</section>
+
+<!-- ===================== SESSÃO 3 ===================== -->
+
+<section data-slide="Um comando para tudo" class="divider">
+  <div class="main center">
+    <div class="h1">Um comando para tudo</div>
+    <ul class="lede"><li>Just</li><li>Docker e Compose</li><li>Regras para agentes</li><li>Scaffolds</li></ul>
+  </div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>16 minutos, com 2 de perguntas.</aside>
+</section>
+
+<section data-slide="Ambiente idêntico">
+  <div class="main">
+    <h2>Ambiente idêntico para todos</h2>
+    <div class="flow" style="margin-top:72px">
+      <span class="node"><img class="ico" src="icons/docker.svg" alt="" style="vertical-align:middle;margin-right:12px">Dockerfile</span>
+      <span class="arrow">→</span>
+      <span class="node">compose.yaml</span>
+      <span class="arrow">→</span>
+      <span class="node accent">justfile</span>
+    </div>
+    <ul class="pts" style="margin-top:72px">
+      <li>Dockerfile: a imagem de cada serviço.</li>
+      <li>Compose: os serviços juntos, com banco.</li>
+      <li>justfile: os comandos que todo mundo usa.</li>
+    </ul>
+  </div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>"Na minha máquina funciona" não existe quando a máquina é o container.</aside>
+</section>
+
+<section data-slide="Single entrypoint">
+  <div class="main">
+    <div class="split">
+      <div>
+        <h2>Um entrypoint, a mesma interface em todo projeto</h2>
+        <p class="lede muted" style="margin-top:48px">Colega novo, ou agente novo, rodando em minutos.</p>
+      </div>
+      <div class="code">
+        <div class="bar">justfile</div>
+<pre><span class="c"># sobe tudo</span>
+<span class="f">up</span>:
+    docker compose up -d --build
+
+<span class="f">lint</span>:
+    docker compose run --rm api golangci-lint run
+
+<span class="f">test</span>:
+    docker compose run --rm api go test ./...
+
+<span class="c"># o que a CI e o agente rodam</span>
+<span class="f">check</span>: lint test
+    @echo <span class="s">"ok"</span></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes><b>just up</b>, <b>just test</b>, <b>just check</b>. O conteúdo da receita muda por projeto; o nome não.</aside>
+</section>
+
+<section data-slide="Justfile + agentes">
+  <div class="main">
+    <div class="split" style="grid-template-columns: 1fr 1fr">
+      <div>
+        <h2>O agente usa os mesmos comandos</h2>
+        <ul class="pts" style="margin-top:48px">
+          <li>As regras do agente apontam para o <code>justfile</code>.</li>
+          <li>Humano, agente e CI rodam as mesmas receitas.</li>
+          <li><code>just --list</code> mostra o que existe.</li>
+          <li>Faltou comando? O agente cria a receita.</li>
+          <li>A receita nova fica para o time todo.</li>
+          <li>Erros aparecem no loop local, não só na CI.</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:32px">
+        <div class="code">
+          <div class="bar">.agent/rules.md</div>
+<pre>- Rode tudo pelo `justfile`.
+<span class="dim">- Faltou comando? Crie a receita.
+- `just check` antes de terminar.</span></pre>
+        </div>
+        <div class="code">
+          <div class="bar">justfile</div>
+<pre><span class="c"># criado pelo agente</span>
+<span class="f">migrate</span>:
+    docker compose run --rm api \
+      go run ./cmd/migrate</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>As regras do agente (em .agent/, via AGENTS.md) não listam comandos de docker, npm ou go: apontam para o justfile. Assim o agente roda exatamente o que o humano e a CI rodam. `just --list` é a documentação viva. Se o agente precisa de algo que não existe (migração, seed, gerar cliente), ele cria a receita no justfile em vez de rodar um comando solto: o próximo humano ou agente reaproveita, e a receita entra no review. A regra `just check` antes de dizer que terminou fecha o loop.</aside>
+</section>
+
+<section data-slide="Scaffolds">
+  <div class="main center">
+    <p class="h1 measure">Chegue com <span class="accent">meio projeto</span> pronto.</p>
+    <div class="cols" style="margin-top:64px">
+      <div>
+        <p class="label faint" style="margin-bottom:24px">Por que</p>
+        <ul class="pts">
+          <li>As primeiras horas costumam ir para setup e boilerplate.</li>
+          <li>Com um scaffold, o time começa no produto.</li>
+          <li>Stack já decidida: sem debate no evento.</li>
+          <li>O agente segue as convenções desde o primeiro prompt.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label faint" style="margin-bottom:24px">Como</p>
+        <ul class="pts">
+          <li>Junte stack, file structure, <code>justfile</code> e Compose.</li>
+          <li>Tenha um por tipo de projeto: web, desktop, AI.</li>
+          <li>Teste alguns dias antes do evento.</li>
+          <li>Produto só no evento: confira o regulamento.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Scaffold junta tudo das Sessões 2 e 3: stack, file structure, justfile e Compose já decididos e testados. Código de produto costuma ter que ser feito no evento, mas scaffold genérico em geral é permitido: <b>confira o regulamento</b>.</aside>
+</section>
+
+<section data-slide="Bom scaffold">
+  <div class="main">
+    <h2>O que é um bom scaffold</h2>
+    <div class="cols" style="margin-top:56px">
+      <div>
+        <p class="label faint" style="margin-bottom:24px">Funciona</p>
+        <ul class="check">
+          <li>Sobe com <code>just up</code> logo após o clone.</li>
+          <li>Hello world ponta a ponta: front ↔ API ↔ banco ↔ deploy.</li>
+          <li><code>just check</code> passa local e na CI.</li>
+          <li>Testado alguns dias antes do evento.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label faint" style="margin-bottom:24px">Contém</p>
+        <ul class="check">
+          <li>File structure padrão, <code>justfile</code> e Compose.</li>
+          <li>Lint, testes e CI mínima.</li>
+          <li><code>.agent/</code>, <code>AGENTS.md</code>, skills e MCPs do projeto.</li>
+          <li><code>docs/</code> com a arquitetura base.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>O hello world ponta a ponta prova que todas as peças conversam antes do evento. Scaffold quebrado na hora custa mais que não ter scaffold: por isso testar dias antes. O fluxo do agente (.agent/, docs/, regras apontando para o justfile) já vem pronto e testado. O design system (design/) é gerado durante o evento, com as regras já definidas. Lógica de negócio fica de fora: o produto é pensado no evento e o regulamento costuma exigir.</aside>
+</section>
+
+<section data-slide="Manutenção">
+  <div class="main center">
+    <p class="h1 measure">Scaffold quebrado na hora custa mais que <span class="accent">não ter scaffold</span>.</p>
+    <p class="lede muted" style="margin-top:48px">Atualize e teste alguns dias antes.</p>
+  </div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Dependências mudam, imagens base mudam. Rodar `just up` de um clone limpo na semana do evento.</aside>
+</section>
+
+<section data-slide="Perguntas" class="q">
+  <div class="main center"><div class="h1">Perguntas?</div></div>
+  <footer class="foot"><span>Um comando para tudo</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>2 minutos.</aside>
+</section>
+
+<!-- ===================== SESSÃO 4 ===================== -->
+
+<section data-slide="Deploy" class="divider">
+  <div class="main center">
+    <div class="h1">Deploy desde a primeira hora</div>
+    <ul class="lede"><li>Infra pronta</li><li>Servidor em casa</li><li>IaC com OpenTofu</li></ul>
+  </div>
+  <footer class="foot"><span>Deploy</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>12 minutos, com 2 de perguntas. Prática XP: small releases.</aside>
+</section>
+
+<section data-slide="Infra pronta">
+  <div class="main">
+    <h2>Separe a infra antes de chegar</h2>
+    <ul class="check">
+      <li>Contas criadas e billing ativo.</li>
+      <li>Credenciais e CLIs configurados.</li>
+      <li>AWS com EC2 e IP público, ou projeto na Vercel configurado.</li>
+      <li>Domínio e DNS prontos.</li>
+    </ul>
+    <p class="lede" style="margin-top:64px"><span class="avoid">EVITE</span> <span class="muted">descobrir no evento que a conta precisa de verificação ou que a cota é zero.</span></p>
+  </div>
+  <footer class="foot"><span>Deploy</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Isso custa horas. Verificação de conta e aumento de cota podem levar dias.</aside>
+</section>
+
+<section data-slide="Servidor em casa">
+  <div class="main">
+    <h2>Avançado: um servidor em casa <span class="mine" style="vertical-align:middle;margin-left:16px">EU USO</span></h2>
+    <div class="cols" style="--n:2">
+      <ul class="pts">
+        <li><b style="font-weight:500">Tailscale</b> <span class="muted">· rede privada de qualquer lugar</span></li>
+        <li><b style="font-weight:500">Avahi (mDNS)</b> <span class="muted">· acha a máquina pelo nome</span></li>
+        <li><b style="font-weight:500">SSH</b> <span class="muted">· opera a máquina</span></li>
+      </ul>
+      <ul class="pts">
+        <li><b style="font-weight:500">Wake-on-LAN</b> <span class="muted">· liga a máquina remotamente</span></li>
+        <li><b style="font-weight:500">Túnel (ngrok)</b> <span class="muted">· expõe a demo sem abrir o roteador</span></li>
+      </ul>
+    </div>
+    <p class="lede muted" style="margin-top:64px">Custo zero de cloud, sem cota, hardware que você conhece.</p>
+  </div>
+  <footer class="foot"><span>Deploy</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Detalhe do WoL: o pacote precisa partir da rede local, então é preciso um dispositivo sempre ligado lá (roteador, Raspberry Pi) acessível pelo Tailscale.</aside>
+</section>
+
+<section data-slide="Wake-on-LAN">
+  <div class="main">
+    <h2>Como a máquina acorda</h2>
+    <div class="flow" style="margin-top:96px">
+      <span class="node">notebook</span>
+      <span class="arrow">— Tailscale →</span>
+      <span class="node"><img class="ico" src="icons/raspberrypi.svg" alt="" style="vertical-align:middle;margin-right:12px">Raspberry Pi</span>
+      <span class="arrow">— WoL →</span>
+      <span class="node accent">servidor</span>
+    </div>
+    <p class="lede muted measure" style="margin-top:96px">O pacote de WoL só funciona dentro da rede local. Algo sempre ligado lá faz a ponte.</p>
+  </div>
+  <footer class="foot"><span>Deploy</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Pode ser o próprio roteador, se ele aceitar comandos e estiver no Tailscale.</aside>
+</section>
+
+<section data-slide="OpenTofu">
+  <div class="main">
+    <div class="split">
+      <div>
+        <h2>IaC com OpenTofu</h2>
+        <ul class="pts" style="margin-top:56px">
+          <li>A IA escreve IaC muito bem.</li>
+          <li>Você não passa pelo console do cloud e seus edge cases.</li>
+          <li>Versionado, revisável, reproduzível.</li>
+        </ul>
+      </div>
+      <div class="code">
+        <div class="bar">infra/main.tf</div>
+<pre><span class="k">resource</span> <span class="s">"aws_instance"</span> <span class="s">"app"</span> {
+  <span class="p">ami</span>           = <span class="f">var</span>.ami
+  <span class="p">instance_type</span> = <span class="s">"t3.small"</span>
+  <span class="p">associate_public_ip_address</span> = <span class="k">true</span>
+}
+
+<span class="k">output</span> <span class="s">"ip"</span> {
+  <span class="p">value</span> = aws_instance.app.public_ip
+}</pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Deploy</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Dá para destruir e recriar tudo com um comando. Exemplo ilustrativo e simplificado.</aside>
+</section>
+
+<section data-slide="Repo de IaC">
+  <div class="main">
+    <h2>Scaffold + IaC + GitHub Actions</h2>
+    <ol class="steps three" style="margin-top:56px">
+      <li>
+        <span class="sn">01</span>
+        <span class="st">Scaffold</span>
+        <span class="sf">justfile · compose.yaml</span>
+        <span class="sr">O app sobe com <code>just up</code>, com hello world ponta a ponta.</span>
+      </li>
+      <li>
+        <span class="sn">02</span>
+        <span class="st">IaC</span>
+        <span class="sf">infra/</span>
+        <span class="sr">Módulos base testados (rede, compute, banco, DNS) e state remoto.</span>
+      </li>
+      <li>
+        <span class="sn">03</span>
+        <span class="st"><a class="ref" href="https://github.com/features/actions" target="_blank">GitHub Actions</a></span>
+        <span class="sf">.github/workflows/</span>
+        <span class="sr"><code>just check</code> em todo PR e deploy a cada merge na main.</span>
+      </li>
+    </ol>
+    <p class="h2" style="margin-top:72px">Repo novo <span class="accent">no ar</span> na primeira hora.</p>
+  </div>
+  <footer class="foot"><span>Deploy</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Fecha o ciclo com a Sessão 3. As três peças chegam prontas e testadas: o scaffold dá o app, o repo de IaC dá a infraestrutura, e o GitHub Actions liga os dois (roda o mesmo just check da máquina local e faz o deploy). Small releases: cada merge vai para o ar.</aside>
+</section>
+
+<section data-slide="Perguntas" class="q">
+  <div class="main center"><div class="h1">Perguntas?</div></div>
+  <footer class="foot"><span>Deploy</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>2 minutos.</aside>
+</section>
+
+<!-- ===================== SESSÃO 5 ===================== -->
+
+<section data-slide="Prompts" class="divider">
+  <div class="main center">
+    <div class="h1">Como escrever um bom prompt (ou não)</div>
+    <ul class="lede"><li>Sweet spot</li><li>Contexto</li><li>Liberdade para a IA</li></ul>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>12 minutos; as perguntas ficam para o encerramento.</aside>
+</section>
+
+<section data-slide="O que é">
+  <div class="main center">
+    <p class="h1 measure">Sem regras estritas, sem passo a passo.</p>
+    <p class="lede muted" style="margin-top:48px">Linhas gerais e o que eu faço.</p>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Deixar claro: não existe o prompt perfeito. Em seguida, três memes.</aside>
+</section>
+
+<section data-slide="Meme A" class="meme">
+  <div class="main"><img src="../assets/memes/bell-curve-religious.png" alt="Meme da curva normal: 'I am religious' nas duas pontas, 'I am Atheist' no meio" style="width:1071px"></div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>O formato: as duas pontas dizem a mesma coisa, por motivos diferentes.</aside>
+</section>
+
+<section data-slide="Meme B" class="meme">
+  <div class="main"><img src="../assets/memes/bell-curve-just-do-it.png" alt="Meme da curva normal: 'just do it' nas pontas, '20 page strategy doc' no meio"></div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Mais perto do tema: planejamento × execução, com a citação de Napoleão.</aside>
+</section>
+
+<section data-slide="Meme C">
+  <div class="main center">
+    <div class="curve">
+      <svg viewBox="0 0 1680 816" fill="none" aria-hidden="true">
+        <line x1="60" y1="600" x2="1620" y2="600" stroke="var(--ws-line)" stroke-width="3"/>
+        <path d="M60 596 C 420 596, 600 160, 840 160 C 1080 160, 1260 596, 1620 596" stroke="var(--ws-muted)" stroke-width="3"/>
+        <line x1="840" y1="160" x2="840" y2="600" stroke="var(--ws-line)" stroke-width="2" stroke-dasharray="6 10"/>
+      </svg>
+      <div class="tag" style="left:20px;top:640px">"eu deixo a IA fazer tudo"</div>
+      <div class="tag warn" style="left:540px;top:0;width:600px">"eu faço babysitting de tudo que a IA faz e tenho o harness perfeito"</div>
+      <div class="tag" style="right:20px;top:640px">"eu deixo a IA fazer tudo"</div>
+    </div>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>A nossa versão. As duas pontas dizem a mesma frase, mas a da direita sabe o que está entregando.</aside>
+</section>
+
+<section data-slide="Sweet spot">
+  <div class="main">
+    <h2>Ache o seu sweet spot</h2>
+    <div class="cols" style="--n:3">
+      <div class="panel"><h3>A IA faz sozinha</h3><ul class="pts"><li>Boilerplate e CRUD</li><li>Testes a partir de exemplos</li><li>IaC e configs</li></ul></div>
+      <div class="panel"><h3>Precisa acompanhar</h3><ul class="pts"><li>Arquitetura</li><li>Integrações externas</li><li>UI fiel ao design</li></ul></div>
+      <div class="panel"><h3>Mais rápido na mão</h3><ul class="pts"><li>Ajustes de uma linha</li><li>Debug com contexto que só você tem</li></ul></div>
+    </div>
+    <p class="lede muted" style="margin-top:48px">Muda com o modelo, a linguagem e a tarefa. Recalibre sempre.</p>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes><b>Exemplos das colunas são sugestões: validar com a experiência real.</b> A IA não vai fazer tudo; mapeie o que ela faz bem.</aside>
+</section>
+
+<section data-slide="Babysitting">
+  <div class="main center">
+    <p class="h1 measure">Babysitting de tudo é o <span class="accent">oposto</span> do Extreme Programming.</p>
+    <p class="lede muted" style="margin-top:48px">Mata a velocidade, que é o que o hackathon cobra.</p>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Voltar ao centro da curva: é ali que se perde o fim de semana.</aside>
+</section>
+
+<section data-slide="Contexto > prompt">
+  <div class="main">
+    <div class="split">
+      <div>
+        <h2>Contexto &gt; prompt</h2>
+        <ul class="pts" style="margin-top:56px">
+          <li>Output preciso vem de contexto bom, não de prompt longo.</li>
+          <li>Design system e arquitetura escritos no repo.</li>
+          <li>Agnóstico de harness: qualquer agente lê.</li>
+        </ul>
+        <p class="lede" style="margin-top:56px">Qualquer pessoa, com qualquer harness, recebe as mesmas regras.</p>
+      </div>
+      <div class="code tree">
+        <div class="bar"><a class="ref" href="https://github.com/Rfluid/aura" target="_blank" rel="noopener">Rfluid/aura</a></div>
+<pre><span class="dir accent">.agent/</span>
+  <span class="dir">context/</span>    <span class="cm"># stack, convenções</span>
+  <span class="dir">memory/</span>     <span class="cm"># facts, lessons</span>
+  <span class="dir">skills/</span>     <span class="cm"># procedimentos</span>
+  <span class="dir">workflows/</span>
+<span class="dir">.design/</span>      <span class="cm"># design system</span>
+<span class="file">AGENTS.md</span></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>memory/ tem um INDEX.md e cresce a cada tarefa. .design/ aponta cada token para o arquivo:linha onde é usado. Docs com frontmatter (status, last_verified, source_refs) dizem ao agente se a informação ainda vale. Este workshop usa a mesma estrutura. Ganho no hackathon: mesma file structure + scaffold + contexto no repo; um time com Claude Code, Cursor e Codex trabalha com as mesmas convenções.</aside>
+</section>
+
+<section data-slide="Dê liberdade">
+  <div class="main">
+    <h2>Dê liberdade onde faz sentido</h2>
+    <div class="code" style="max-width:1400px">
+      <div class="bar">prompt</div>
+<pre>Conceitualmente, ...
+
+Você pode sugerir algo melhor.
+
+O objetivo é esse, minha sugestão é essa,
+mas temos que avaliar os industry standards.</pre>
+    </div>
+    <p class="lede muted" style="margin-top:56px">Diga o objetivo e as restrições. Deixe o caminho aberto quando não tem certeza.</p>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Frases que eu realmente uso. O modelo muitas vezes conhece um padrão melhor do que o que eu tinha em mente.</aside>
+</section>
+
+<section data-slide="Experimente">
+  <div class="main center">
+    <p class="h1 measure">Experimente <span class="accent">antes</span> de chegar.</p>
+    <p class="lede muted measure" style="margin-top:48px">Construa coisas novas e teste ferramentas. O sweet spot só se acha praticando, e o evento não é o lugar para descobrir.</p>
+  </div>
+  <footer class="foot"><span>Prompts</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>Fechamento da última sessão.</aside>
+</section>
+
+<!-- ===================== FECHAMENTO ===================== -->
+
+<section data-slide="Perguntas finais" class="q">
+  <div class="main">
+    <div class="split" style="grid-template-columns: 1fr auto; align-items:center; height:100%">
+      <div>
+        <div class="h1">Perguntas?</div>
+        <ul class="repos contacts" style="margin-top:48px">
+          <li><span class="r small"><img class="ico" src="icons/github.svg" alt="">GitHub</span><a class="ref d mono small" href="https://github.com/Rfluid" target="_blank" rel="noopener">github.com/Rfluid</a></li>
+          <li><span class="r small"><img class="ico" src="icons/linkedin.svg" alt="">LinkedIn</span><a class="ref d mono small" href="https://www.linkedin.com/in/ruyvieira" target="_blank" rel="noopener">linkedin.com/in/ruyvieira</a></li>
+          <li><span class="r small"><img class="ico" src="icons/instagram.svg" alt="">Instagram</span><a class="ref d mono small" href="https://www.instagram.com/ruy.vi" target="_blank" rel="noopener">instagram.com/ruy.vi</a></li>
+          <li><span class="r small"><img class="ico" src="icons/x.svg" alt="">X</span><a class="ref d mono small" href="https://x.com/rfluid101" target="_blank" rel="noopener">x.com/rfluid101</a></li>
+          <li><span class="r small"><img class="ico" src="icons/globe.svg" alt="">Site</span><a class="ref d mono small" href="https://rfluid.astervia.tech" target="_blank" rel="noopener">rfluid.astervia.tech</a></li>
+          <li><span class="r small"><img class="ico" src="icons/folder-open.svg" alt="">Arquivos</span><a class="ref d mono small" href="https://rfluid.astervia.tech/files/#/workshops/2026-12-05-agentic-coding-hackathons" target="_blank" rel="noopener">rfluid.astervia.tech/files/#/workshops/<br>2026-12-05-agentic-coding-hackathons</a></li>
+        </ul>
+      </div>
+      <div>
+        <img class="qr" src="icons/qr-nexus.svg" alt="QR code do convite da Nexus">
+        <p class="mono small muted" style="margin-top:20px;text-align:center"><a class="ref" href="https://nexus.inc/r/gmtvxtjvoc" target="_blank" rel="noopener">nexus.inc/r/gmtvxtjvoc</a></p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Encerramento</span><span class="src"></span><span class="pg"></span></footer>
+  <aside data-notes>5 minutos de perguntas abertas. Agradecer ao COlabs.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+
+<script>
+/* Visualizador local. No artifact da Nexus, o visualizador é o da própria plataforma. */
+(() => {
+  const slides = [...document.querySelectorAll('section[data-slide]')];
+  const total = slides.length;
+  slides.forEach((s, i) => {
+    const pg = s.querySelector('.pg');
+    if (pg) pg.innerHTML = `<button type="button" class="pgb" data-step="-1" aria-label="Slide anterior">&lt;</button>`
+      + `<input class="pgi" type="text" inputmode="numeric" value="${i + 1}" data-i="${i + 1}" aria-label="Página" size="${String(total).length}">`
+      + `<span class="pgt">/ ${total}</span>`
+      + `<button type="button" class="pgb" data-step="1" aria-label="Próximo slide">&gt;</button>`;
+    const bar = document.createElement('div'); bar.className = 'progress';
+    bar.innerHTML = `<span style="width:${((i + 1) / total * 100).toFixed(3)}%"></span>`;
+    s.appendChild(bar);
+  });
+  const params = new URLSearchParams(location.search);
+
+  if (params.has('check')) {
+    const bad = [];
+    slides.forEach((s, i) => {
+      s.style.display = 'flex';
+      const m = s.querySelector('.main');
+      if (m && (m.scrollHeight > m.clientHeight + 1 || m.scrollWidth > m.clientWidth + 1)) bad.push(`${i + 1} ${s.dataset.slide}`);
+      s.style.display = '';
+    });
+    const el = document.createElement('div'); el.id = 'check';
+    el.textContent = bad.length ? 'ESTOURO:\n' + bad.join('\n') : `OK · ${total} slides`;
+    document.body.appendChild(el);
+  }
+
+  if (params.has('view') && params.get('view') === 'all') {
+    document.body.classList.add('all');
+    slides.forEach(s => { const c = document.createElement('div'); c.className = 'cell'; s.before(c); c.appendChild(s); });
+    return;
+  }
+
+  const notes = document.getElementById('notes');
+  let cur = Math.min(Math.max(parseInt(location.hash.slice(1)) || 1, 1), total) - 1;
+  const fit = () => {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    slides.forEach(s => s.style.transform = `translate(-50%, -50%) scale(${k})`);
+  };
+  const show = (n) => {
+    cur = Math.min(Math.max(n, 0), total - 1);
+    slides.forEach((s, i) => s.classList.toggle('on', i === cur));
+    const a = slides[cur].querySelector('aside[data-notes]');
+    notes.innerHTML = `<b>${cur + 1}/${total} · ${slides[cur].dataset.slide}</b><br>` + (a ? a.innerHTML : '');
+    history.replaceState(null, '', `${location.search}#${cur + 1}`);
+  };
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n && n - 1 !== cur) show(n - 1); });
+  addEventListener('keydown', (e) => {
+    if (e.target.classList && e.target.classList.contains('pgi')) {
+      const inp = e.target;
+      if (e.key === 'Enter') {
+        const n = parseInt(inp.value, 10);
+        inp.blur();
+        if (n) show(n - 1);
+      } else if (e.key === 'Escape') inp.blur();
+      return; /* digitando na página: nada de atalhos */
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'l', 'L'].includes(k)) show(cur + 1);
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'h', 'H'].includes(k)) show(cur - 1);
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(total - 1);
+    else if (/^[0-9]$/.test(k)) show(Math.floor(total * Number(k) / 10)); /* 0 = início, 5 = metade, 9 = 90% */
+    else if (k === 'n' || k === 'N') notes.classList.toggle('on');
+    else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else return;
+    e.preventDefault();
+  });
+  addEventListener('click', (e) => {
+    if (notes.contains(e.target)) return;
+    if (e.target.closest('a[href]')) return; /* link abre o repositório; não troca de slide */
+    const step = e.target.closest('.pgb');
+    if (step) { show(cur + Number(step.dataset.step)); return; }
+    if (e.target.closest('.pg')) return;
+    const bar = e.target.closest('.progress');
+    if (bar) { const r = bar.getBoundingClientRect(); show(Math.floor((e.clientX - r.left) / r.width * total)); return; }
+    show(cur + (e.clientX > innerWidth / 3 ? 1 : -1));
+  });
+  addEventListener('focusin', (e) => { if (e.target.classList.contains('pgi')) e.target.select(); });
+  addEventListener('focusout', (e) => { if (e.target.classList.contains('pgi')) e.target.value = e.target.dataset.i; });
+  fit(); show(cur);
+})();
+</script>
+</body>
+</html>
